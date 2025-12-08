@@ -32,19 +32,11 @@ public class Timetable {
     }
 
     public Map<TimeOfDay, List<TrainingSession>> getTrainingSessionsForDay(DayOfWeek dayOfWeek) {
-        Objects.requireNonNull(dayOfWeek, "DayOfWeek cannot be null.");
-
-        TreeMap<TimeOfDay, List<TrainingSession>> daySchedule = schedule.get(dayOfWeek);
-        if (daySchedule == null) {
+        Map<TimeOfDay, List<TrainingSession>> daySchedule = schedule.get(dayOfWeek);
+        if (daySchedule == null || daySchedule.isEmpty()) {
             return Collections.emptyMap();
         }
-
-        Map<TimeOfDay, List<TrainingSession>> result = new TreeMap<>();
-        for (Map.Entry<TimeOfDay, List<TrainingSession>> entry : daySchedule.entrySet()) {
-            result.put(entry.getKey(), Collections.unmodifiableList(new ArrayList<>(entry.getValue())));
-        }
-
-        return Collections.unmodifiableMap(result);
+        return Collections.unmodifiableMap(daySchedule);
     }
 
     public List<TrainingSession> getTrainingSessionsForDayAndTime(DayOfWeek dayOfWeek, TimeOfDay time) {
