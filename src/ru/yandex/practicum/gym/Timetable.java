@@ -36,6 +36,7 @@ public class Timetable {
         if (daySchedule == null || daySchedule.isEmpty()) {
             return Collections.emptyMap();
         }
+        // без цикла и копирования
         return Collections.unmodifiableMap(daySchedule);
     }
 
